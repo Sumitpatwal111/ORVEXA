@@ -1,0 +1,135 @@
+.site-footer {
+  margin-top: auto;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgb(245 158 11 / 8%), transparent 34%),
+    #0b0b0c;
+  color: #d1d5db;
+}
+
+.site-footer__inner {
+  width: min(100% - 3rem, 76rem);
+  margin-inline: auto;
+}
+
+.site-footer__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) repeat(2, minmax(8rem, 0.8fr));
+  gap: clamp(2rem, 7vw, 6rem);
+  padding-block: clamp(3rem, 7vw, 5rem);
+}
+
+.site-footer__brand {
+  max-width: 24rem;
+}
+
+.site-footer__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.site-footer__mark {
+  display: grid;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 0.8rem;
+  background: linear-gradient(145deg, #fbbf24, #f59e0b);
+  color: #1c1917;
+  font-size: 1.2rem;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgb(245 158 11 / 20%);
+}
+
+.site-footer__brand p {
+  margin: 1.25rem 0 0;
+  color: #9ca3af;
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.site-footer__nav h2 {
+  margin: 0 0 1.15rem;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.site-footer__nav ul {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__nav a {
+  color: #9ca3af;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.site-footer__nav a:hover {
+  color: #fbbf24;
+}
+
+.site-footer__logo:focus-visible,
+.site-footer__nav a:focus-visible {
+  border-radius: 0.2rem;
+  outline: 2px solid #fbbf24;
+  outline-offset: 4px;
+}
+
+.site-footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid rgb(255 255 255 / 10%);
+  padding-block: 1.25rem;
+  color: #9ca3af;
+  font-size: 0.85rem;
+}
+
+.site-footer__bottom p {
+  margin: 0;
+}
+
+.site-footer__note {
+  color: #d1d5db;
+}
+
+@media (max-width: 42rem) {
+  .site-footer__inner {
+    width: min(100% - 2rem, 76rem);
+  }
+
+  .site-footer__main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 1.5rem;
+  }
+
+  .site-footer__brand {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer__bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer__nav a {
+    transition: none;
+  }
+}

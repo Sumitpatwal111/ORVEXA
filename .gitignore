@@ -1,0 +1,16 @@
+node_modules/
+frontend/node_modules/
+BACKEND/node_modules/
+frontend/build/
+coverage/
+.vscode/
+frontend/.git-frontend-backup/
+.env
+.env.*
+!.env.example
+!frontend/.env.example
+!BACKEND/.env.example
+/BACKEND/uploads/
+postman/globals/*.globals.yaml
+*.log
+.DS_Store

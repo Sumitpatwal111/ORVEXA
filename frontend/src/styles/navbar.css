@@ -1,0 +1,113 @@
+.navbar {
+  position: sticky;
+  z-index: 100;
+  top: 0;
+  padding: 0 clamp(1rem, 5vw, 4rem);
+  border-bottom: 1px solid rgb(255 255 255 / 9%);
+  background:
+    radial-gradient(ellipse at 18% -90%, rgb(245 158 11 / 12%), transparent 58%),
+    linear-gradient(110deg, #090a0c, #171717 58%, #0b0b0c);
+  color: #f9fafb;
+  box-shadow: 0 12px 32px rgb(15 23 42 / 14%);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.navbar-brand {
+  display: flex;
+  width: min(100%, 80rem);
+  min-height: 5.25rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-inline: auto;
+}
+
+.navbar-brand > a {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.75rem;
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 760;
+  letter-spacing: -0.045em;
+  text-decoration: none;
+}
+
+.navbar-brand > a img { display: none; }
+
+.navbar-brand > a::before {
+  display: grid;
+  width: 2.65rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 0.9rem;
+  background: linear-gradient(145deg, #fbbf24 4%, #f59e0b 54%, #ea580c 100%);
+  box-shadow: 0 0 0 4px rgb(245 158 11 / 8%), 0 8px 22px rgb(245 158 11 / 18%);
+  color: #17120a;
+  content: "O";
+  font-size: 1.4rem;
+  font-weight: 850;
+  letter-spacing: -0.08em;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(0.35rem, 1vw, 0.8rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar-links li { margin: 0; padding: 0; }
+
+.navbar-links a {
+  position: relative;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  font-weight: 560;
+  text-decoration: none;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.navbar-links a:hover { transform: translateY(-1px); border-color: rgb(255 255 255 / 10%); background: rgb(255 255 255 / 6%); color: #fff; }
+.navbar-links li:nth-child(2) a { gap: 0.45rem; border-color: rgb(251 191 36 / 40%); background: linear-gradient(135deg, rgb(251 191 36 / 14%), rgb(249 115 22 / 10%)); color: #fcd34d; font-weight: 700; }
+.navbar-links li:nth-child(2) a:hover { border-color: #fbbf24; background: rgb(251 191 36 / 20%); color: #fde68a; }
+.navbar-links li:nth-child(2) a::before { width: 0.42rem; height: 0.42rem; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 0.65rem rgb(251 191 36 / 80%); content: ""; }
+.navbar-links a[href="/login"] { border-color: #f59e0b; background: linear-gradient(135deg, #fbbf24, #f59e0b); box-shadow: 0 5px 16px rgb(245 158 11 / 15%); color: #1c1917; font-weight: 750; }
+.navbar-links a[href="/login"]:hover { border-color: #fbbf24; background: #fcd34d; box-shadow: 0 8px 22px rgb(245 158 11 / 28%); color: #1c1917; }
+.navbar-links a[href="/profile"] { color: #f9fafb; font-weight: 650; }
+.navbar-links a[href="/admin"] { color: #fcd34d; }
+
+.navbar-links .btn-logout { min-height: 2.75rem; padding: 0.55rem 0.85rem; border: 1px solid rgb(255 255 255 / 13%); border-radius: 0.75rem; background: rgb(255 255 255 / 5%); color: #cbd5e1; font: inherit; font-size: 0.9rem; cursor: pointer; transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; }
+.navbar-links .btn-logout:hover { border-color: rgb(248 113 113 / 42%); background: rgb(248 113 113 / 10%); color: #fecaca; }
+.navbar-brand > a:focus-visible, .navbar-links a:focus-visible, .navbar-links .btn-logout:focus-visible { outline: 2px solid #fbbf24; outline-offset: 4px; }
+
+@media (max-width: 52rem) {
+  .navbar { padding-inline: 1rem; }
+  .navbar-brand { min-height: 4.75rem; flex-wrap: wrap; gap: 0.65rem 1rem; padding-block: 0.75rem; }
+  .navbar-brand > a { margin-right: auto; }
+  .navbar-links { flex: 1 0 100%; justify-content: center; flex-wrap: wrap; gap: 0.35rem; }
+}
+
+@media (max-width: 25rem) {
+  .navbar-brand { justify-content: center; }
+  .navbar-brand > a { margin-right: 0; }
+  .navbar-links { justify-content: flex-start; }
+  .navbar-links a, .navbar-links .btn-logout { min-height: 2.5rem; padding-inline: 0.65rem; font-size: 0.84rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar *, .navbar *::before, .navbar *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

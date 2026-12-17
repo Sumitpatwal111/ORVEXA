@@ -1,0 +1,161 @@
+.about {
+  --about-amber: #fbbf24;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 12% 24%, rgb(245 158 11 / 5%), transparent 32%),
+    #0b0b0c;
+  color: #f4f4f5;
+}
+
+/* Match the browser scrollbar to Orvexa's dark and amber palette. */
+html {
+  scrollbar-color: #52525b #101012;
+  scrollbar-width: thin;
+  background: #0b0b0c;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #0b0b0c;
+}
+
+html::-webkit-scrollbar {
+  width: 0.65rem;
+}
+
+html::-webkit-scrollbar-track {
+  background: #0b0b0c;
+}
+
+html::-webkit-scrollbar-thumb {
+  border: 2px solid #101012;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #71717a 0%, #52525b 48%, #3f3f46 100%);
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #a1a1aa 0%, #71717a 55%, #52525b 100%);
+}
+
+.about-story,
+.about-values,
+.about-cta {
+  width: min(100% - 3rem, 76rem);
+  margin-inline: auto;
+}
+
+.about-hero {
+  position: relative;
+  display: flex;
+  min-height: clamp(30rem, 43vw, 37rem);
+  width: 100%;
+  margin: 0;
+  align-items: center;
+  padding: clamp(2.5rem, 5vw, 4rem) max(1.5rem, calc((100vw - 76rem) / 2));
+  background-color: #0b0b0c;
+  background-image:
+    linear-gradient(90deg, rgb(11 11 12 / 3%) 0%, rgb(11 11 12 / 13%) 34%, rgb(11 11 12 / 79%) 58%, #0b0b0c 100%),
+    url("../assets/orvexa-hero.png");
+  background-position: center, left center;
+  background-size: cover;
+}
+
+.about-hero__copy { position: relative; z-index: 1; width: min(100%, 76rem); max-width: 38rem; margin-left: auto; }
+
+.about-kicker {
+  display: block;
+  margin-bottom: 1.2rem;
+  color: var(--about-amber);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+}
+
+.about-hero h1 {
+  max-width: 9ch;
+  margin: 0;
+  color: #fafafa;
+  font-size: clamp(3.25rem, 5.6vw, 5.5rem);
+  font-weight: 780;
+  letter-spacing: -0.075em;
+  line-height: 0.94;
+}
+
+.about-hero h1 span { color: var(--about-amber); }
+
+.about-hero__copy > p {
+  max-width: 28rem;
+  margin: 1.8rem 0 0;
+  color: #a1a1aa;
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  line-height: 1.75;
+}
+
+.about-story {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  gap: clamp(2rem, 8vw, 9rem);
+  border-top: 1px solid rgb(255 255 255 / 10%);
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+.about-story__label { color: #a1a1aa; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; }
+.about-story__label span { margin-right: 0.8rem; color: var(--about-amber); }
+.about-story__content { max-width: 44rem; }
+.about-story h2,
+.about-cta h2 { margin: 0; color: #fafafa; font-size: clamp(2rem, 4.6vw, 3.8rem); font-weight: 700; letter-spacing: -0.06em; line-height: 1.05; }
+.about-story p { margin: 1.25rem 0 0; color: #a1a1aa; font-size: 1rem; line-height: 1.8; }
+
+.about-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgb(255 255 255 / 10%);
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+}
+
+.about-value { min-height: 13rem; padding: clamp(1.5rem, 3vw, 2.5rem); }
+.about-value + .about-value { border-left: 1px solid rgb(255 255 255 / 10%); }
+.about-value__number { color: var(--about-amber); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; }
+.about-value h3 { margin: 2.3rem 0 0.65rem; color: #f4f4f5; font-size: 1.2rem; letter-spacing: -0.03em; }
+.about-value p { max-width: 19rem; margin: 0; color: #a1a1aa; font-size: 0.92rem; line-height: 1.7; }
+
+.about-cta {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block: clamp(4rem, 9vw, 7rem);
+}
+
+.about-cta > div { max-width: 38rem; }
+.about-cta h2 { font-size: clamp(2.2rem, 5vw, 4.2rem); }
+.about-cta__link { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 1.2rem; min-height: 3.25rem; padding: 0.8rem 1.2rem; border: 1px solid rgb(251 191 36 / 50%); border-radius: 999px; background: rgb(251 191 36 / 9%); color: #fcd34d; font-size: 0.9rem; font-weight: 650; text-decoration: none; transition: background-color 160ms ease, transform 160ms ease, border-color 160ms ease; }
+.about-cta__link span { font-size: 1.2rem; }
+.about-cta__link:hover { transform: translateY(-2px); border-color: var(--about-amber); background: rgb(251 191 36 / 16%); }
+.about-cta__link:focus-visible { outline: 2px solid #fcd34d; outline-offset: 4px; }
+
+@media (max-width: 48rem) {
+  .about-hero { min-height: 34rem; padding-inline: 1.5rem; background-image: linear-gradient(180deg, rgb(11 11 12 / 8%) 0%, rgb(11 11 12 / 38%) 35%, #0b0b0c 90%), url("../assets/orvexa-hero.png"); background-position: center, 25% center; }
+  .about-hero__copy { max-width: 35rem; margin: auto 0 0; }
+  .about-hero h1 { max-width: 11ch; }
+  .about-story { grid-template-columns: 1fr; gap: 1.5rem; }
+  .about-values { grid-template-columns: 1fr; }
+  .about-value { min-height: auto; padding: 1.75rem 0; }
+  .about-value + .about-value { border-top: 1px solid rgb(255 255 255 / 10%); border-left: 0; }
+  .about-value h3 { margin-top: 1rem; }
+  .about-cta { align-items: flex-start; flex-direction: column; }
+}
+
+@media (max-width: 36rem) {
+  .about-story,
+  .about-values,
+  .about-cta { width: min(100% - 2rem, 76rem); }
+  .about-hero { min-height: 34rem; padding: 2.5rem 1rem; background-position: center, 24% center; }
+  .about-hero h1 { font-size: clamp(3.25rem, 17vw, 5rem); }
+  .about-story { padding-block: 3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-cta__link { transition: none; }
+}
