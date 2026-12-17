@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from "react";
+import { useCallback, useContext, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import { formatCurrency } from "../utils/currency";
@@ -11,7 +11,7 @@ const AdminProducts = () => {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
-  const loadProducts = async () => {
+  const loadProducts = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
@@ -21,9 +21,9 @@ const AdminProducts = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [user.token]);
 
-  useEffect(() => { loadProducts(); }, [user.token]);
+  useEffect(() => { loadProducts(); }, [loadProducts]);
 
   const removeProduct = async (product) => {
     if (!window.confirm(`Delete "${product.name}"?`)) return;
