@@ -45,22 +45,34 @@ The storefront runs at `http://localhost:3000` and the API at `http://localhost:
 
 The frontend and API are separate deployments: use GitHub for the source, Vercel for the React storefront, and Render for the Express API. The root `render.yaml` configures the API service.
 
-1. Make a new **private** GitHub repository. From this project folder, initialize and push the source:
+1. Create a GitHub repository (private is recommended). This project already has a local Git repository and an `origin` remote. Check the remote and branch:
 
    ```powershell
-   git init
-   git add .
-   git status --short
+   git remote -v
+   git status --short --branch
    ```
 
-   Check the staged file list before committing. `.env` files, dependencies, build output, and Postman globals should be ignored. Then:
+   If `origin` is missing, add it; if it points to the wrong repository, update it:
 
    ```powershell
-   git commit -m "Prepare Orvexa for deployment"
-   git branch -M main
    git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+   # Or, if origin already exists:
+   git remote set-url origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+   ```
+
+   For an empty GitHub repository, push the `main` branch:
+
+   ```powershell
    git push -u origin main
    ```
+
+   If the GitHub repository already has an initial commit (for example, a README), first merge that history:
+
+   ```powershell
+   git pull --no-rebase origin main --allow-unrelated-histories
+   ```
+
+   Resolve any reported conflicts, commit the merge, then push. `.env` files, dependencies, build output, local uploads, editor settings, and Postman globals are ignored.
 
 2. In Render, create a Blueprint from the GitHub repository and set the variables listed in `render.yaml`. Set `FRONTEND_URL` to your Vercel production URL. Use MongoDB Atlas for `MONGO_URI` (a local MongoDB address will not work on Render).
 3. In Vercel, import the same GitHub repository and set **Root Directory** to `frontend`. Add `REACT_APP_API_URL` as `https://YOUR-RENDER-SERVICE.onrender.com/api`, then deploy.
