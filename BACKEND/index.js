@@ -1,8 +1,6 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import connectDB from './db.js'; 
 import userRoutes from './Routes/user.js';
 import productRoutes from './Routes/productRoute.js';
@@ -13,7 +11,6 @@ import analyticsRoutes from './Routes/analyticsRoutes.js';
 dotenv.config();
 
 const app = express();
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 connectDB();
 
@@ -48,14 +45,6 @@ app.use('/api/payments', paymentRoutes);
 //analytics routes
 app.use('/api/analytics', analyticsRoutes);
 
-if (process.env.NODE_ENV === 'production') {
-  const frontendBuild = path.resolve(__dirname, '../frontend/build');
-  app.use(express.static(frontendBuild));
-  app.get('/{*path}', (req, res) => {
-    res.sendFile(path.join(frontendBuild, 'index.html'));
-  });
-}
- 
 // Start the server
 
 const PORT = process.env.PORT || 4000;
