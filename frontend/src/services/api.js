@@ -1,7 +1,15 @@
-const API_URL = (process.env.REACT_APP_API_URL || "/api").replace(/\/+$/, "");
+
+const API_URL = (
+  process.env.REACT_APP_API_URL ||
+  "https://orvexa-0ulh.onrender.com"
+).replace(/\/+$/, "");
 
 export const apiUrl = (path = "") => {
-  const normalizedPath = path.replace(/^\/+/, "").replace(/^api\/?/i, "");
-  const baseUrl = API_URL.replace(/\/api$/i, "");
-  return normalizedPath ? `${baseUrl}/api/${normalizedPath}` : `${baseUrl}/api`;
+  const normalizedPath = path
+    .replace(/^\/+/, "")
+    .replace(/^api\/?/i, "");
+
+  return normalizedPath
+    ? `${API_URL}/api/${normalizedPath}`
+    : `${API_URL}/api`;
 };

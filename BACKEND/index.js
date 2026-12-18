@@ -1,7 +1,8 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
-import connectDB from './db.js'; 
+import connectDB from './db.js';
+
 import userRoutes from './Routes/user.js';
 import productRoutes from './Routes/productRoute.js';
 import orderRoutes from './Routes/orderRoutes.js';
@@ -12,42 +13,50 @@ dotenv.config();
 
 const app = express();
 
-connectDB();
+// Allowed frontend origins
+const allowedOrigins = [
+  'http://localhost:3000',
+  'http://localhost:5173',
+  'https://orvexa-chi.vercel.app',
+  'https://orvexa-bippoxog8-sumitpatwal111s-projects.vercel.app'
+];
 
-// Middleware
-app.use(cors(
-  {
-    origin: process.env.FRONTEND_URL || 'http://localhost:3000',
-    methods: ['GET', 'POST', 'PUT', 'DELETE'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
-    credentials: true, // Allow credentials (cookies, authorization headers, etc.)
+// CORS middleware
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
 
-  }
-));
+    console.log('CORS blocked origin:', origin);
+    return callback(new Error('Not allowed by CORS'));
+  },
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: true
+}));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Routes
+// Database connection
+connectDB();
+
+// Home route
 app.get('/', (req, res) => {
   res.send('Orvexa is running successfully!');
 });
-// User Routes
-app.use('/api/auth',userRoutes);
-//product routes
+
+// API routes
+app.use('/api/auth', userRoutes);
 app.use('/api/products', productRoutes);
-//order routes
 app.use('/api/orders', orderRoutes);
-// payment routes
-
 app.use('/api/payments', paymentRoutes);
-
-//analytics routes
 app.use('/api/analytics', analyticsRoutes);
 
-// Start the server
-
+// Start server
 const PORT = process.env.PORT || 4000;
+
 app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
+  console.log(`Orvexa server running on port ${PORT}`);
 });
